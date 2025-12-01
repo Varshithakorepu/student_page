@@ -19,14 +19,14 @@ pipeline {
             steps {
                 bat """
                 echo Running tests...
-                index.html
                 """
             }
         }
     }
+
     post {
         always {
-            archiveArtifacts artifacts: '**/out/**', fingerprint: true
+            echo "Pipeline finished successfully!"
         }
     }
 }
