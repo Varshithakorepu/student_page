@@ -1,5 +1,6 @@
-FROM eclipse-ternium-17jdk
-COPY /app .
-RUN -p install requirements.txt
+FROM eclipse-temurin:17-jdk
+WORKDIR /app
+COPY . /app
+RUN pip install --no-cache-dir -r requirements.txt
 EXPOSE 8081
-CMD['python','app.py','index.html']
+CMD ["python", "app.py"]
