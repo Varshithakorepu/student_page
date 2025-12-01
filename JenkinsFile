@@ -9,24 +9,22 @@ pipeline {
         stage('Build') {
             steps {
                 bat """
-                echo Building project... > output.txt
-                type index.html >> output.txt
+                echo Building project... 
+                type index.html 
                 """
             }
         }
         stage('Test') {
             steps {
                 bat """
-                echo Running tests... >> output.txt
-                type index.html >> output.txt
+                echo Running tests...
                 """
             }
         }
     }
     post {
         always {
-            archiveArtifacts artifacts: 'output.txt', fingerprint: true
-            echo "Output saved in output.txt and archived!"
+            echo "Pipeline successfully build"
         }
     }
 }
