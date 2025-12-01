@@ -1,7 +1,6 @@
 pipeline {
     agent any
     stages {
-
         stage('Checkout') {
             steps {
                 checkout scm
@@ -10,23 +9,24 @@ pipeline {
         stage('Build') {
             steps {
                 bat """
-                echo Building project...
-                type index.html
+                echo Building project... > output.txt
+                type index.html >> output.txt
                 """
             }
         }
         stage('Test') {
             steps {
                 bat """
-                echo Running tests...
+                echo Running tests... >> output.txt
+                type index.html >> output.txt
                 """
             }
         }
     }
-
     post {
         always {
-            echo "Pipeline finished successfully!"
+            archiveArtifacts artifacts: 'output.txt', fingerprint: true
+            echo "Output saved in output.txt and archived!"
         }
     }
 }
