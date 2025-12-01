@@ -19,7 +19,7 @@ pipeline {
             steps {
                 bat """
                 echo Running tests...
-                type index.html
+                index.html
                 """
             }
         }
