@@ -1,0 +1,32 @@
+pipeline {
+    agent any
+    stages {
+
+        stage('Checkout') {
+            steps {
+                checkout scm
+            }
+        }
+        stage('Build') {
+            steps {
+                bat """
+                echo Building project...
+                type index.html
+                """
+            }
+        }
+        stage('Test') {
+            steps {
+                bat """
+                echo Running tests...
+                type index.html
+                """
+            }
+        }
+    }
+    post {
+        always {
+            archiveArtifacts artifacts: '**/out/**', fingerprint: true
+        }
+    }
+}
